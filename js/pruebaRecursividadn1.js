@@ -1,17 +1,20 @@
 //Carmen Ramírez García
 
-function translateASCII(cadenaAscii) {
-  let piece = "La cadena está vacía";
-  
+function exitTranslateASCII(cadenaAscii) {
+ 
+ 
+  let piece=[];
+
+  function translateASCII( cadenaAscii)
   let subASCII = 0;
   if (String(cadenaAscii).length > 0) {
-    piece= "";
+    
     console.log(String(cadenaAscii));
     subASCII = parseInt(String(cadenaAscii).substring(0, 2));
     let ofTwo = subASCII >= 32 && subASCII <= 99;
 
     if (ofTwo) {
-      piece += String.fromCharCode(subASCII);
+      piece.push( String.fromCharCode(subASCII));
       console.log(piece);
       subASCII = parseInt(String(cadenaAscii).slice(2));
    
@@ -19,7 +22,7 @@ function translateASCII(cadenaAscii) {
       subASCII = parseInt(String(cadenaAscii).substring(0, 3));
 
       if (subASCII >= 100 && subASCII <= 255) {
-        piece+= String.fromCharCode(subASCII);
+        piece.push(String.fromCharCode(subASCII));
         console.log("letra:"+piece);
         subASCII = parseInt(String(cadenaAscii).slice(3));
     
@@ -28,8 +31,8 @@ function translateASCII(cadenaAscii) {
      
     }
 
- 
-    translateASCII(subASCII);
+    translateASCII(subASCII,piece);
+    
 
     if ((String(subASCII).length <=2)) {
       
@@ -39,7 +42,7 @@ function translateASCII(cadenaAscii) {
   }
 }
 
-console.log("texto 1: " +  translateASCII(1221019811497));
+console.log("texto 1: " +  exitTranslateASCII(1221019811497));
 
 
 
