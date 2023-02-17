@@ -20,6 +20,10 @@ function exitTranslateASCII(cadenaAscii) {
         subASCII = String(cadenaAscii).slice(3);
       }
     }
+
+    if (cadenaAscii.length == 0) {
+      return String("Cadena vacía");
+    }
     if (String(subASCII).length >= 3) {
       return translateASCII(subASCII, piece);
     } else if (String(subASCII).length >= 2) {
@@ -31,6 +35,9 @@ function exitTranslateASCII(cadenaAscii) {
   }
 }
 
+console.log("texto 0: ");
+console.log(exitTranslateASCII(""));
+console.log("--------");
 console.log("texto 1: ");
 console.log(exitTranslateASCII("1221019811497"));
 console.log("--------");
