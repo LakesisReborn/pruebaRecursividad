@@ -22,11 +22,14 @@ function exitTranslateASCII(cadenaAscii) {
     }
     if (String(subASCII).length >= 3) {
       return translateASCII(subASCII, piece);
+      //translateASCII(subASCII, piece);
     }
   
-    if (String(subASCII).length == 2 || String(subASCII).length == 3) {
+    if (String(subASCII).length == 3||String(subASCII).length == 2  ) {
       piece += String.fromCharCode(parseInt(subASCII));
+      //console.log(piece);
       return String(piece);
+
     }
   }
 }
@@ -56,7 +59,7 @@ console.log("--------");
 console.log("texto 5: ");
 console.log(
   exitTranslateASCII(
-    "6711110010132105115321081051071013210411710911111446328710410111032121111117321049711810132116111321011201121089710511032105116443210511639115329897100"
+    "6711110010132105115321081051071013210411710911111446328710410111032121111117321049711810132116111321011201121089710511032105116443210511639115329897"
   )
 );
 console.log("--------");
