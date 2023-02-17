@@ -6,10 +6,10 @@ function exitTranslateASCII(cadenaAscii) {
 
   function translateASCII(cadenaAscii, piece) {
     let subASCII = "";
-  
+
     subASCII = parseInt(String(cadenaAscii).substring(0, 2));
     let ofTwo = parseInt(subASCII) >= 32 && parseInt(subASCII) <= 99;
-  
+
     if (ofTwo) {
       piece += String.fromCharCode(parseInt(subASCII));
       subASCII = String(cadenaAscii).slice(2);
@@ -22,21 +22,16 @@ function exitTranslateASCII(cadenaAscii) {
     }
     if (String(subASCII).length >= 3) {
       return translateASCII(subASCII, piece);
-      //translateASCII(subASCII, piece);
-    }
-  
-    if (String(subASCII).length == 3||String(subASCII).length == 2  ) {
+    } else if (String(subASCII).length >= 2) {
+      return translateASCII(subASCII, piece);
+    } else {
       piece += String.fromCharCode(parseInt(subASCII));
-      //console.log(piece);
       return String(piece);
-
     }
   }
 }
 
-
 console.log("texto 1: ");
-
 console.log(exitTranslateASCII("1221019811497"));
 console.log("--------");
 console.log("texto 2: ");
@@ -59,8 +54,7 @@ console.log("--------");
 console.log("texto 5: ");
 console.log(
   exitTranslateASCII(
-    "6711110010132105115321081051071013210411710911111446328710410111032121111117321049711810132116111321011201121089710511032105116443210511639115329897"
+    "6711110010132105115321081051071013210411710911111446328710410111032121111117321049711810132116111321011201121089710511032105116443210511639115329897100"
   )
 );
 console.log("--------");
-
