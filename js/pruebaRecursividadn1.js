@@ -2,13 +2,14 @@
 
 function exitTranslateASCII(cadenaAscii) {
   let piece = "";
+  return translateASCII(cadenaAscii, piece);
 
-  let translateASCII = (cadenaAscii, piece) => {
+  function translateASCII(cadenaAscii, piece) {
     let subASCII = "";
-
+  
     subASCII = parseInt(String(cadenaAscii).substring(0, 2));
     let ofTwo = parseInt(subASCII) >= 32 && parseInt(subASCII) <= 99;
-
+  
     if (ofTwo) {
       piece += String.fromCharCode(parseInt(subASCII));
       subASCII = String(cadenaAscii).slice(2);
@@ -20,36 +21,43 @@ function exitTranslateASCII(cadenaAscii) {
       }
     }
     if (String(subASCII).length >= 3) {
-      translateASCII(subASCII, piece);
+      return translateASCII(subASCII, piece);
     }
+  
     if (String(subASCII).length == 2 || String(subASCII).length == 3) {
       piece += String.fromCharCode(parseInt(subASCII));
-      console.log(piece);
+      return String(piece);
     }
-  };
-
-  return translateASCII(cadenaAscii, piece);
+  }
 }
+
 
 console.log("texto 1: ");
 
-exitTranslateASCII("1221019811497");
+console.log(exitTranslateASCII("1221019811497"));
 console.log("--------");
 console.log("texto 2: ");
-exitTranslateASCII("1145010050");
+console.log(exitTranslateASCII("1145010050"));
 console.log("--------");
 console.log("texto 3:");
-exitTranslateASCII(
-  "8211798121321051153211411798981051151043332807280321051153211210411297110116971151161059933"
+console.log(
+  exitTranslateASCII(
+    "8211798121321051153211411798981051151043332807280321051153211210411297110116971151161059933"
+  )
 );
 console.log("--------");
 console.log("texto 4: ");
-exitTranslateASCII(
-  "66101102111114101321151111021161199711410132999711032981013211410111711597981081013210511632102105114115116321049711532116111329810132117115979810810146"
+console.log(
+  exitTranslateASCII(
+    "66101102111114101321151111021161199711410132999711032981013211410111711597981081013210511632102105114115116321049711532116111329810132117115979810810146"
+  )
 );
 console.log("--------");
 console.log("texto 5: ");
-exitTranslateASCII(
-  "6711110010132105115321081051071013210411710911111446328710410111032121111117321049711810132116111321011201121089710511032105116443210511639115329897100"
+console.log(
+  exitTranslateASCII(
+    "6711110010132105115321081051071013210411710911111446328710410111032121111117321049711810132116111321011201121089710511032105116443210511639115329897100"
+  )
 );
 console.log("--------");
+
