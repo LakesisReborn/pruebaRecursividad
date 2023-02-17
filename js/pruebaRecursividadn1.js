@@ -6,8 +6,6 @@ function exitTranslateASCII(cadenaAscii) {
   let translateASCII = (cadenaAscii, piece) => {
     let subASCII = "";
 
-    //console.log(String(cadenaAscii).length);
-
     subASCII = parseInt(String(cadenaAscii).substring(0, 2));
     let ofTwo = parseInt(subASCII) >= 32 && parseInt(subASCII) <= 99;
 
@@ -30,10 +28,11 @@ function exitTranslateASCII(cadenaAscii) {
     }
   };
 
-  return String(translateASCII(cadenaAscii, piece));
+  return translateASCII(cadenaAscii, piece);
 }
 
 console.log("texto 1: ");
+
 exitTranslateASCII("1221019811497");
 console.log("--------");
 console.log("texto 2: ");
