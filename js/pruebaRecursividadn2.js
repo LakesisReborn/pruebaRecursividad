@@ -5,7 +5,7 @@ function exitPermutaciones(cadena) {
   const LONGCADENA = cadena.length;
   const TERM1= "r2d2";
   const TERM2 = "c3po";
-  let cadena = [];
+  let arrai = [];
 
   return permutacion(cadena, arrai);
 
