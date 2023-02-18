@@ -1,44 +1,45 @@
 //Carmen Ramírez García
+//meter la constante LONGCADENA DENTRO LUEGO
 
-function permutaciones (cadena){
+function exitPermutaciones(cadenaBase) {
+  const LONGCADENA = cadenaBase.length;
+  let cadenaAlmacenaCasos = [];
 
-    let term1="r2d2"
-    let term2 ="c3po";
-    const longitud1=term1.length;
-    const longitud2=term2.length;
-    const longCadena=cadena.length;
-    let index1=0;
-    let index2=0;
+  return permutacion(cadenaBase, cadenaAlmacenaCasos);
 
-
-    if (cadena.includes(term1)&&cadena.includes(term2)){
-
-        localitzation1=cadena.indexOf(term1)
-        cadena.lastIndesOf
-
-
-        let permutacion =(cadena)=>{
-
-
-
+  function permutacion(cadenaBase, cadenaAlmacenaCasos) {
+    let term1 = "r2d2";
+    let term2 = "c3po";
+    let subCadena = "";
+  
+  
+    let condicionInicial =
+      cadenaBase.includes(term1) || cadenaBase.includes(term2);
+  
+    //PRIMERO TRATO LA CADENA PARA ALMACENARLA EN UN ARRAY,separada por trozos
+    if (!condicionInicial) {
+      cadenaAlmacenaCasos = [];
+    } else {
+      if (cadenaBase.length <= LONGCADENA && cadenaBase.length != 0) {
+        if (cadenaBase.indexOf(term1) > 0 || cadenaBase.indexOf(term2) > 0) {
+          cadenaAlmacenaCasos.push(cadenaBase.substring(0, cadenaBase.indexOf(term1)));
+        } else if (cadenaBase.indexOf(term1) == 0) {
+          cadenaAlmacenaCasos.push(term1);
+          subCadena = cadenaBase.slice(term1.length);
+        } else if (cadenaBase.indexOf(term2) == 0) {
+          cadenaAlmacenaCasos.push(term2);
+          subCadena = cadenaBase.slice(term2.length);
         }
-
-
-
-
-
+      } else {
+        return cadenaAlmacenaCasos;
+      }
+  
+      return permutacion(subCadena, cadenaAlmacenaCasos);
     }
-    
-
-
-
-
-
-
-
-
-
+  }
 }
 
-permutaciones("𝑟2𝑑2𝑐3𝑝𝑎𝑎𝑎𝑎");
-permutaciones(" c3por2d2" )
+
+
+exitPermutaciones("𝑟2𝑑2𝑐3𝑝𝑎𝑎𝑎𝑎");
+exitPermutaciones(" c3por2d2");
