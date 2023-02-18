@@ -13,13 +13,13 @@ function exitPermutaciones(cadenaBase) {
     let subCadena = "";
 
     let condicionInicial =
-      cadenaBase.includes(term1) || cadenaBase.includes(term2);
+     (cadenaBase.includes(term1) || cadenaBase.includes(term2));
 
     //PRIMERO TRATO LA CADENA PARA ALMACENARLA EN UN ARRAY,separada por trozos
-    if (!condicionInicial) {
-      cadenaAlmacenaCasos = [];
-    } else {
-      if (cadenaBase.length <= LONGCADENA && cadenaBase.length != 0) {
+    
+      if(cadenaBase.length==LONGCADENA && condicionInicial){
+
+      }else if (cadenaBase.length <= LONGCADENA && cadenaBase.length != 0) {
         if (
           cadenaBase.indexOf(term1) > 0 &&
           cadenaBase.indexOf(term1) < cadenaBase.indexOf(term2)
@@ -43,22 +43,19 @@ function exitPermutaciones(cadenaBase) {
           cadenaAlmacenaCasos.push(term2);
           subCadena = cadenaBase.slice(term2.length);
         }
-      } else {
-        return cadenaAlmacenaCasos;
       }
+      
       //returns
-      if (cadenaBase.length == 0) {
-        return String("Cadena vacía");
-      } else if (subCadena.length > 0) {
+      if(subCadena.length > 0) {
         return permutacion(subCadena, cadenaAlmacenaCasos);
       } else if (subCadena.length == 0) {
-        //hago las permutaciones y escribo el resultado por consola
+        // almacenada toda la cadena en un array, comparo las combinaciones, cuento solo las que son pares validos, y hago las permutaciones y retorno el resultado 
 
         return;
       }
     }
   }
-}
+
 
 exitPermutaciones("𝑟2𝑑2𝑐3𝑝𝑎𝑎𝑎𝑎");
 exitPermutaciones(" c3por2d2");
