@@ -5,9 +5,9 @@ function exitPermutaciones(cadena) {
   const LONGCADENA = cadena.length;
   const TERM1= "r2d2";
   const TERM2 = "c3po";
-  console.log(LONGCADENA);
-  console.log(TERM1);
-  console.log(TERM2);
+  //console.log(LONGCADENA);
+  //console.log(TERM1);
+  //console.log(TERM2);
   let arrai = [];
 
   return permutacion(cadena, arrai);
@@ -66,12 +66,16 @@ function exitPermutaciones(cadena) {
       subCadena = cadenaBase.slice(cadenaBase.length);
     }
 
-    console.log(subCadena);
-    console.log(cadenaAlmacenaCasos);
+    
     //returns
     if (subCadena.length > 0) {
+      
+  
       return permutacion(subCadena, cadenaAlmacenaCasos);
     } else if (subCadena.length == 0) {
+      
+    console.log(subCadena);
+    console.log(cadenaAlmacenaCasos);
       // almacenada toda la cadena en un array, comparo las combinaciones, cuento solo las que son pares validos, y hago las permutaciones y retorno el resultado
       return "FINISH";
     }
