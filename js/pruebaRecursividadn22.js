@@ -4,21 +4,28 @@ function exitPermutaciones(cadena) {
   let resultado = "";
   let cumulo = [];
   const LONGITUD = cadena.length;
-  console.log(LONGITUD);
 
   return permutaciones(resultado, cadena, cumulo);
 
   function permutaciones(muestra, cadenaInterior, acumulocombinaciones) {
-    let subCumulo = [];
-    let RegExpr = /c3po/g;
-    if (cadenaInterior == null) {
-      return "dadsf";
+    if (cadenaInterior.length == null) {
+      return;
     }
     if (cadenaInterior.length == 0) {
-      
-    }
-    if (muestra.length == LONGITUD) {
-       acumulocombinaciones.push(muestra);
+      if (muestra.length == LONGITUD) {
+        if (
+          muestra.includes("c3por2d2") &&
+          !acumulocombinaciones.includes("c3por2d2")
+        ) {
+          acumulocombinaciones.push(muestra);
+        } else if (
+          muestra.includes("r2d2c3po") &&
+          !acumulocombinaciones.includes("r2d2c3po")
+        ) {
+          acumulocombinaciones.push(muestra);
+        }
+      }
+      console.log(acumulocombinaciones);
     }
 
     for (let i = 0; i < cadenaInterior.length; i++) {
@@ -26,22 +33,18 @@ function exitPermutaciones(cadena) {
 
       let nuevaCadena =
         cadenaInterior.slice(0, i) + cadenaInterior.slice(i + 1);
-        console.log("cadena"+nuevaCadena);
-        console.log("muestra"+nuevaMuestra);
 
+      
       permutaciones(nuevaMuestra, nuevaCadena, acumulocombinaciones);
+      
     }
-
-    console.log(acumulocombinaciones);
-
-    //return subCumulo;
   }
 }
 
 try {
-  
-  console.log(exitPermutaciones("DAD"));
-  //console.log(exitPermutaciones(" c3por2d2"));
+  //console.log(exitPermutaciones("DAD"));
+  console.log(exitPermutaciones("c3por2d2"));
+  //console.log(exitPermutaciones("c3por2d2dldidr2dw"));
 } catch (e) {
   console.log(`Error:${e.message}`);
 }
