@@ -27,9 +27,10 @@ function exitTranslateASCII(cadenaAscii) {
     if (cadenaAscii.length == 0) {
       return String("Cadena vacía");
     }
-    if (String(subASCII).length >= 3) {
-      return translateASCII(subASCII, piece);
-    } else if (String(subASCII).length >= 2) {
+    if (String(subASCII).length >= 2) {
+      if (String(subASCII).length >= 3) {
+        return translateASCII(subASCII, piece);
+      }
       return translateASCII(subASCII, piece);
     } else {
       piece += String.fromCharCode(parseInt(subASCII));
