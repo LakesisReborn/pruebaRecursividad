@@ -3,8 +3,8 @@
 function exitPermutaciones(cadena) {
   let permutacionesTotal = [];
   let subPermutaciones = [];
-  let expresionIncluida1 = "c3por2d2a";
-  let expresionIncluida2 = "r2d2ac3po";
+  let expresionIncluida1 = "c3por2d2";
+  let expresionIncluida2 = "r2d2c3po";
 
   let permutaciones = (str) => {
     if (!str || typeof str !== "string") {
@@ -71,6 +71,7 @@ function exitPermutaciones(cadena) {
 try {
   console.log(exitPermutaciones("DAD"));
   console.log(exitPermutaciones("c3por2d2a"));
+  console.log(exitPermutaciones("c3por2d2"));
   console.log(exitPermutaciones("2dc3r2apo"));
   console.log(exitPermutaciones("2dc3r2apo3"));
  // console.log(exitPermutaciones(3234143));
