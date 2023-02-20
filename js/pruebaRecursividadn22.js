@@ -1,48 +1,35 @@
 //Carmen Ramírez García
 
-function exitPermutaciones(cadena) {
-  let resultado = "";
-  let cumulo = [];
-  const LONGITUD = cadena.length;
+function exitPermutaciones(cadena){
 
-  return permutaciones(resultado, cadena, cumulo);
+ 
 
-  function permutaciones(muestra, cadenaInterior, acumulocombinaciones) {
-    
-    if (cadenaInterior.length == null) {
-      return;
-    }
-    if (cadenaInterior.length == 0) {
-      let newAcumuloCombinaciones = [];
 
-      if (muestra.length == LONGITUD) {
-        if (muestra.includes("c3por2d2")) {
-          newAcumuloCombinaciones = acumulocombinaciones;          
-          console.log(acumulocombinaciones);
-          newAcumuloCombinaciones.push(muestra);
-        } else if (muestra.includes("r2d2c3po")) {
-          newAcumuloCombinaciones = acumulocombinaciones;
-          newAcumuloCombinaciones.push(muestra);
-        }
-      }
-      
-    }
-
-    for (let i = 0; i < cadenaInterior.length; i++) {
-      let nuevaMuestra = muestra + cadenaInterior.charAt(i);
-      let nuevaCadena =
-        cadenaInterior.substring(0, i) + cadenaInterior.substring(i + 1);
-
-        
-
-      permutaciones(nuevaMuestra, nuevaCadena, acumulocombinaciones);
-    }
+};
+let permutaciones = (str) => {
+  if (!str || typeof str !== "string"){
+    return "Please enter a string"
+  } else if (str.length < 2 ){
+    return str
   }
+
+  let arraiDePermutaciones = [] 
+   
+  for (let i = 0; i < str.length; i++){
+    let char = str[i]
+
+    let charsRestantes = str.slice(0, i) + str.slice(i + 1, str.length)
+
+    for (let permutacion of permutaciones(charsRestantes)){
+      arraiDePermutaciones.push(char + permutacion) }
+  }
+  return arraiDePermutaciones
 }
 
+
 try {
-  //console.log(exitPermutaciones("DAD"));
-  console.log(exitPermutaciones("c3por2d2a"));
+    console.log(permutaciones("DAD"));
+  //console.log(permutaciones("ac3por2d2a"));
   //console.log(exitPermutaciones("c3por2d2dldidr2dw"));
 } catch (e) {
   console.log(`Error:${e.message}`);
