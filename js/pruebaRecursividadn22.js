@@ -3,29 +3,31 @@
 function exitPermutaciones(cadena) {
   let permutacionesTotal = [];
   let subPermutaciones = [];
-  let expresionIncluida1 = "AD";
-  let expresionIncluida2 = "DAD";
+  let expresionIncluida1 = "c3por2d2a";
+  let expresionIncluida2 = "r2d2ac3po";
 
   let permutaciones = (str) => {
-    if (!str || typeof str !== "string") {
-      return "Please enter a string";
-    } else if (str.length < 2) {
+    if (!str || typeof str !== "string"){
+      return "No es un string"
+    } else if (str.length < 2 ){
       return str;
     }
-
-    let arraiDePermutaciones = [];
-
-    for (let i = 0; i < str.length; i++) {
-      let char = str[i];
-
+  
+    let arraiPermutaciones = [] 
+     
+    for (let i = 0; i < str.length; i++){
+      let char = str[i]
+  
+      if (str.indexOf(char) != i)
+      continue;
+  
       let charsRestantes = str.slice(0, i) + str.slice(i + 1, str.length);
-
-      for (let permutacion of permutaciones(charsRestantes)) {
-        arraiDePermutaciones.push(char + permutacion);
-      }
+  
+      for (let permuta of permutaciones(charsRestantes)){
+        arraiPermutaciones.push(char + permuta); }
     }
-    return arraiDePermutaciones;
-  };
+    return arraiPermutaciones
+  }
   permutacionesTotal = permutaciones(cadena);
 
   for (let y = 0; y < permutacionesTotal.length; y++) {
@@ -43,8 +45,8 @@ function exitPermutaciones(cadena) {
 }
 
 try {
-  console.log(exitPermutaciones("DAD"));
-  //console.log(permutaciones("ac3por2d2a"));
+  //console.log(exitPermutaciones("DAD"));
+  console.log(exitPermutaciones("c3por2d2a"));
   //console.log(exitPermutaciones("c3por2d2dldidr2dw"));
 } catch (e) {
   console.log(`Error:${e.message}`);
