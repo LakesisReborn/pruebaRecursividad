@@ -40,8 +40,25 @@ function exitPermutaciones(cadena) {
   }
 
   console.log(subPermutaciones);
+  console.log(permutaciones(cadena));
+  let salida="";
+  if(subPermutaciones.length==0){
+  salida="F("+cadena+")=0";
+  }else{
+    let st="";
 
-  return permutaciones(cadena);
+    for(let p of subPermutaciones){
+
+        st+=p+" and "
+
+    }
+
+    salida="F("+cadena+")="+subPermutaciones.length+"[→ hay "+subPermutaciones.length+" permutaciones únicas: "+ st + "]";
+
+
+
+  }
+  return salida;
 }
 
 try {
