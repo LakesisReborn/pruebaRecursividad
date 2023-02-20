@@ -72,6 +72,7 @@ try {
   console.log(exitPermutaciones("DAD"));
   console.log(exitPermutaciones("c3por2d2a"));
   console.log(exitPermutaciones("2dc3r2apo"));
+  console.log(exitPermutaciones(3234143));
   //console.log(exitPermutaciones("c3por2d2dldidr2dw"));
 } catch (e) {
   console.log(`Error:${e.message}`);
