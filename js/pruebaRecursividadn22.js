@@ -3,8 +3,8 @@
 function exitPermutaciones(cadena) {
   let permutacionesTotal = [];
   let subPermutaciones = [];
-  let expresionIncluida1 = "c3por2d2";
-  let expresionIncluida2 = "r2d2c3po";
+  let expresionIncluida1 = "c3po";
+  let expresionIncluida2 = "r2d2";
 
   let permutaciones = (str) => {
     if (!str || typeof str !== "string") {
@@ -32,7 +32,7 @@ function exitPermutaciones(cadena) {
 
   for (let y = 0; y < permutacionesTotal.length; y++) {
     if (
-      permutacionesTotal[y].includes(expresionIncluida1) ||
+      permutacionesTotal[y].includes(expresionIncluida1) &&
       permutacionesTotal[y].includes(expresionIncluida2)
     ) {
       subPermutaciones.push(permutacionesTotal[y]);
