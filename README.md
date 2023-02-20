@@ -10,3 +10,4 @@ A medida que los valida los va incluyendo en una subCadena que es la traducción
 Para que no entre en bucle infinito hay unos casos al final, que valoran si tiene que seguir la recursividad. Lo último que valora es si la subcadena es menor a 2 y luego 3. Si se da la condicion para salir de la recursividad y hacer el return.
 
 SEGUNDO EJERCICIO
+Este me ha costado más.
