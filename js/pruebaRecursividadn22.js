@@ -69,6 +69,8 @@ function exitPermutaciones(cadena) {
 }
 
 try {
+
+  console.log(exitPermutaciones("holc3por2d2kjljc3po"));
   console.log(exitPermutaciones("DAD"));
   console.log(exitPermutaciones("c3por2d2a"));
   console.log(exitPermutaciones("c3por2d2"));
